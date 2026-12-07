@@ -1,8 +1,71 @@
-# ZIAM Mint R5.3.9 — playback backend candidate
+# NEON TEAM
 
-Production-targeted source candidate, NOT a complete production cutover. Existing R4 remains live. No staging deployment is required. Run `node --test tests/playback.test.mjs` with Node 22+ (node:sqlite). Tests use actual uploaded Rust WASM and migrations 0001–0017, and a local D1 adapter. No external transactions.
+**An open engineering community supported by ZIAM.**
 
-candidate/finance.mjs is based on the already deployed R5.2.4 finance candidate. candidate/gateway.mjs is based on the supplied R5.3 gateway export. candidate/playback.mjs implements the five authenticated API actions. Compare the live local sources before merging: do not overwrite unrelated later changes. The catalog table starts empty and disabled by default. Populate it only from authoritative media metadata, never from arbitrary browser tariff values. Do not enable catalog entries until the player and media authorization paths have been integrated. The current R4 player is deliberately not replaced. The API trusts client-reported active time within server clock bounds; this is not proof of playback or protected media delivery. Fixed 60-second session lease refreshed on heartbeat; old sessions are expired when opening a new one; legacy guard may block an expired-but-not-closed session. Epoch changes fail closed and require an explicit recovery policy. A partial affordable heartbeat is not implemented; the client must submit intervals within capacity. D1 semantics, assurance service action compatibility, real gateway routing and concurrent requests require further validation. Tests do not exercise the real identity service or Cloudflare.
+NEON TEAM brings together developers, researchers, designers, students, educators and engineers to learn, research and build practical technology together.
 
-Migrations 0012–0016 reproduce the supplied validated SQL; 0017 adds the trusted catalog. Never rerun 0001–0011 against production: these are local fixtures only. Do not run production migrations or deploy this candidate blindly. No production modification performed by this package.
-# NEONTEAM
+We work in public, document our decisions, review one another's work and build systems that solve real problems. Participation is open to people with different experience levels; contribution standards remain consistent.
+
+## What we do
+
+- **Software engineering:** applications, APIs, developer tools and infrastructure.
+- **AI and data science:** machine learning, agents, data engineering and responsible AI.
+- **Cybersecurity:** defensive tooling, authorized security research and safe laboratories.
+- **Robotics and hardware:** embedded systems, IoT, electronics and prototyping.
+- **Applied engineering:** infrastructure, energy, agriculture, accessibility and other practical problems.
+- **Research and education:** reproducible experiments, technical writing, learning paths and mentorship.
+
+## Start here
+
+| I want to… | Read |
+|---|---|
+| Understand the community | [COMMUNITY.md](COMMUNITY.md) |
+| Join and get oriented | [community/getting-started.md](community/getting-started.md) |
+| Understand membership | [community/membership.md](community/membership.md) |
+| Contribute code or documentation | [CONTRIBUTING.md](CONTRIBUTING.md) |
+| Understand roles and decisions | [GOVERNANCE.md](GOVERNANCE.md) |
+| Follow community rules | [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) |
+| Report a vulnerability | [SECURITY.md](SECURITY.md) |
+| See what we intend to build | [ROADMAP.md](ROADMAP.md) |
+
+## Repository map
+
+```text
+.
+├── .github/                 # Pull request and issue workflows
+├── community/               # Membership, teams, safeguarding, onboarding
+├── docs/                    # Architecture, standards and decision records
+├── education/               # Learning paths and mentorship material
+├── projects/                # Community engineering projects
+├── research/                # Research notes and reproducible experiments
+├── resources/               # Curated learning and engineering resources
+└── templates/               # Reusable project and research templates
+```
+
+Project directories are created when there is an accepted proposal and a named maintainer. Empty directories are represented by `.gitkeep` files.
+
+## How contributions work
+
+1. Find or propose an issue.
+2. Confirm scope with the project maintainer.
+3. Work in your fork or assigned feature branch.
+4. Test and document your change.
+5. Open a pull request against the project's target branch.
+6. Respond to review and automated checks.
+7. A maintainer merges approved work.
+
+`main` is the stable community baseline. Direct pushes to `main` are not part of the normal workflow.
+
+## Relationship with ZIAM
+
+ZIAM supports the community's development and may collaborate on projects. NEON TEAM contributions are not automatically transferred to ZIAM. Ownership, attribution and licensing are governed by the applicable project license and the contributor's rights. See [LICENSING.md](LICENSING.md).
+
+## Current status
+
+NEON TEAM is establishing its governance, contribution process and initial project portfolio. A project is not considered production-ready merely because code has been published. Each project must state its maturity, support status, risks and maintenance owner.
+
+## Community
+
+Participation is subject to the [Code of Conduct](CODE_OF_CONDUCT.md), [Community Guidelines](COMMUNITY.md) and [Governance](GOVERNANCE.md).
+
+**Build together. Document everything. Leave the system better than you found it.**

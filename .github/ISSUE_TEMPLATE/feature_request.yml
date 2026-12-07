@@ -1,0 +1,32 @@
+name: Feature proposal
+description: Propose a feature or improvement.
+title: "[FEATURE] "
+labels: ["enhancement", "triage"]
+body:
+  - type: input
+    id: project
+    attributes:
+      label: Project
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem to solve
+      description: Who experiences this problem and why does it matter?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives and trade-offs
+  - type: textarea
+    id: risks
+    attributes:
+      label: Risks, privacy and security considerations
